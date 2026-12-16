@@ -310,6 +310,7 @@ section .eyebrow::before{
 
 /* ---------- Cards / grid ---------- */
 .services-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.services-grid--3{ grid-template-columns: repeat(3, 1fr); }
 .card{
   position:relative; padding: 28px 24px; border-radius: var(--radius-lg);
   background: var(--panel); border:1px solid var(--panel-border);
@@ -340,9 +341,45 @@ section .eyebrow::before{
 .card-icon svg{ width:24px; height:24px; }
 .card h3{ margin-bottom: .4em; }
 .card p{ font-size: .92rem; margin-bottom: 0; }
-.v-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; padding:0; list-style:none; position:relative; }
-.v-chip{ padding:4px 10px; border-radius: var(--radius-pill); font-family: var(--font-display); font-size:.72rem; background: var(--cyan-soft); color: var(--cyan); border:1px solid var(--panel-border); }
-.card-badge{ position:absolute; top:16px; right:16px; z-index:1; padding:4px 10px; border-radius: 4px; font-family: var(--font-display); font-size:.68rem; letter-spacing:.08em; background: var(--cyan-soft); color: var(--cyan); border:1px solid var(--panel-border); }
+.card-media{ position:relative; margin:-28px -24px 20px; aspect-ratio:16/9; overflow:hidden; background: var(--panel-border); }
+.card-media img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform var(--dur-fast) var(--ease); }
+.card:hover .card-media img{ transform: scale(1.04); }
+
+/* Capacidades: fondo blanco */
+#servicios{ background: #FFFFFF; }
+#servicios .section-head h2{ color: var(--bg); }
+#servicios .section-head p{ color: rgba(15, 28, 48, 0.72); }
+#servicios .card{
+  background: #FFFFFF;
+  border-color: rgba(15, 28, 48, 0.10);
+  box-shadow: 0 10px 30px -14px rgba(15, 28, 48, 0.18);
+}
+#servicios .card:hover{ border-color: rgba(184,145,90,.45); box-shadow: var(--shadow-glow); }
+#servicios .card h3{ color: var(--bg); }
+#servicios .card p{ color: rgba(15, 28, 48, 0.72); }
+
+/* Etiqueta de grupo: h3 ← línea → small */
+.services-label{
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 20px;
+}
+.services-label h3{ margin: 0; color: var(--bg); white-space: nowrap; }
+.services-label .rule{
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+}
+.services-label-tag{
+  font-family: var(--font-display); font-size: .8rem; letter-spacing: .12em;
+  text-transform: uppercase; color: rgba(15, 28, 48, 0.6); white-space: nowrap;
+}
+
+/* Aduanas: 2 cols × 2 filas; la 3ª card cubre ambas filas de la col 2 */
+.customs-grid{
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, auto);
+  gap: 20px;
+}
+.customs-grid__tall{ grid-column: 2; grid-row: 1 / 3; }
 
 .reveal{ opacity:0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal.is-visible{ opacity:1; transform: translateY(0); }
@@ -551,6 +588,8 @@ section .eyebrow::before{
 }
 @media (max-width: 640px){
   .services-grid{ grid-template-columns: 1fr; }
+  .customs-grid{ grid-template-columns: 1fr; grid-template-rows: none; }
+  .customs-grid__tall{ grid-column: auto; grid-row: auto; }
   .why-grid{ grid-template-columns: 1fr; }
   .footer-grid{ grid-template-columns: 1fr 1fr; gap: 30px 20px; }
   .form-grid{ grid-template-columns: 1fr; }
