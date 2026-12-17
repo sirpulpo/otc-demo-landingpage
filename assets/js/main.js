@@ -180,7 +180,7 @@
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var GOLD = "184,145,90";
+    var GOLD = "204,154,76";
     var DEG = Math.PI / 180;
     var TILT = 0.4; // axial tilt (rad), north pole toward viewer
     var cosT = Math.cos(TILT), sinT = Math.sin(TILT);
@@ -324,7 +324,7 @@
             rt.hp = hp;
             ctx.fillStyle = "rgba(" + GOLD + ",0.25)";
             ctx.beginPath(); ctx.arc(hp.x, hp.y, 5, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#B8915A";
+            ctx.fillStyle = "#CC9A4C";
             ctx.beginPath(); ctx.arc(hp.x, hp.y, 2.6, 0, Math.PI * 2); ctx.fill();
           }
         }
@@ -345,7 +345,7 @@
             ctx.stroke();
           }
           ctx.beginPath();
-          ctx.fillStyle = "#B8915A";
+          ctx.fillStyle = "#CC9A4C";
           ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
           ctx.fill();
         });
@@ -499,7 +499,7 @@
       ctx.arcTo(x, y + size, x, y, rad);
       ctx.arcTo(x, y, x + size, y, rad);
       ctx.closePath();
-      ctx.fillStyle = "#0F1C30";
+      ctx.fillStyle = "#0A1C3E";
       ctx.fill();
       if (satImg.complete && satImg.naturalWidth) ctx.drawImage(satImg, x, y, size, size);
       ctx.strokeStyle = "rgba(" + GOLD + ",0.9)";
@@ -683,6 +683,23 @@
     if (mailBtn) mailBtn.addEventListener("click", function (e) { handleSend(e, "mail"); });
   }
 
+  /* ---------- Aviso de privacidad (dialog) ---------- */
+  function initPrivacy() {
+    var d = document.getElementById("aviso-privacidad");
+    if (!d) return;
+    function open(e) {
+      if (e) e.preventDefault();
+      if (d.showModal) { if (!d.open) d.showModal(); } else { d.setAttribute("open", ""); }
+    }
+    function close() {
+      if (d.close) d.close(); else d.removeAttribute("open");
+    }
+    document.querySelectorAll("[data-open-privacy]").forEach(function (a) { a.addEventListener("click", open); });
+    d.querySelector("[data-close-privacy]").addEventListener("click", close);
+    d.addEventListener("click", function (e) { if (e.target === d) close(); });
+    if (location.hash === "#aviso-privacidad") open();
+  }
+
   /* ---------- Footer year ---------- */
   function initYear() {
     var el = document.querySelector("[data-year]");
@@ -700,5 +717,6 @@
     initGlobe();
     initQuoteForm();
     initYear();
+    initPrivacy();
   });
 })();

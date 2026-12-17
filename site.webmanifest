@@ -1,11 +1,11 @@
 {
   "name": "OTC Integrated Logistics Solutions",
   "short_name": "OTC Logistics",
-  "description": "Importación y exportación internacional de carga masiva en contenedores.",
+  "description": "Logística internacional y comercio exterior en México.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0F1C30",
-  "theme_color": "#0F1C30",
+  "background_color": "#0A1C3E",
+  "theme_color": "#0A1C3E",
   "icons": [
     {
       "src": "assets/img/favicon.svg",
